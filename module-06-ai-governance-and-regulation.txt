@@ -1,0 +1,102 @@
+AI Governance and Regulation
+  Building the Infrastructure of Trust
+  important for an organization to have some internal governance around how AI gets used. there are frameworks around this. there is a set of laws around how AI should be used in geographies that come with a set of rules, guidelines, and some penalties.
+  AI Governance Frameworks
+    AI Risk Management
+      international standards organization (ISO) - creates many different standards.
+      ISO 42001
+        Guidance for establishing, Implementing, maintaining, and continually improving an Artificial Intelligence Management System (AIMS) to Ensure the responsible and trustworthy use of AI
+        Anthropic has certified itself against ISO 42001
+        Complementary to traditional information security standards
+          ISO 27001, SOC2, PCI, HIPPA, ...
+      just because an organization has audited itself (against ISO 27001, or other Information security standards, that dusnt mean they have taken appropriate steps to mitigate AI specifcic risks in their stystems.
+    Google SAIF (Secure AI Framework) / CoSAI
+      SAIF
+        Google Developed SAIF to address AI-specific risks such as model theft, training data poisoning, prompt injection, and extraction of confidential information from training data
+        The SAIF Risk Map 
+          covers four components: Data, Infrastructure, Model, and Application - 
+            identifying 15 common AI risks and mapping each to recommended controls, including guidance specific to agentic
+      Google SAIF (Secure AI Framework) / CoSAI
+        Google Donated SAIF to the Coalition for secure AI (CoSAI) in September 2025, making it an open, continuously updated industry standard with a common language for AI security that traditional software security practices often miss.
+
+  Technical Threats and Agent Controls
+    BIML-78 - lead by Dr. Gray McGraw a luminary in the field of software security and AI. in 2019 his team built the BIML-78, a holistic list of 78 different security risks that could impact machine learning systems,
+                in 2024 extended the list to include 81 risk specific to large language models,
+                  a quarter of the 81 risks trace back to the fact that if an LLM is a black box, it leads to limited visibility into training data collection and other aspects.
+                    if closed source llm and have no idea how it was trained, makint it hard to understand what the risks are, transparincy around how models are trined is important.
+    BIML (Berryville Institute of Machine Learning) Risks
+        MIML's foundational BIML-78 (2020) catalogued 78 security risks across all ML systems, extended in 2024 to 81 risks specific to LLMs
+        The Core Finding
+          LLMs are black boxes - over a quarter of the 81 risks trace back to limited visibility into training data collection and model decision-making.
+        BIML's Top 10 and 23 critical foundational model risks argue that harmful model behavior can occur without any adversarial prompting - making regulation essential
+    AIUC-1 (AI Agent Safety, Security, and Reliability)
+      AIUC-1 ( AI Underwriting Company-1)
+        because this is a company the company can do technical assessments to assess compliance against this particular standard, covering 6 key dimensions
+        AIUC-1 is the world's first (framework) dedicated standard for AI agents, covering six(6) enterprise risk dimensions
+          Security
+          Safety
+          Reliability
+          Accountability
+          Data & Privacy
+          Societal risk
+      Unlike broad governance frameworks, it provides independent certification through technical testing - 
+        inlcuding hallucination and jailbreak resistance - 
+          plus audits of AI polices and operational guardrails
+      The standard is updated quarterly to keep pace with emerging threats, and was developed with contributions from Stanford, MIT, MITRE, Cisco, and the Cloud Security Alliance
+  
+  AI Regulation: FTC and EU AI Act
+    The Regulators Are Watching Claims on AI
+      Clear and Accurate Claims and Disclosures
+        1. Are you exaggerating what your AI Product can do?
+          when you release your AI system, the claims your making about it, its important to have documented evidence and studies that back up your claims. if your ever called into question you have evidence that you can supply in responce to that.
+        2. Are you promising that your AI product does something better than a non-AI product?
+        3. Does the product use AI at all?
+          compairing product (does use ai) to a product (dusn't use ai,) it should be better than.
+        4. Are you aware of the risks? 
+    The EU AI Act
+      Applies to providers (developers), Deployers, Distributors, and Importers
+        Providers based outside EU where the (i) system is available on EU market, and (ii) output generated is used in the EU
+      Risk-based approach with different requirements for levels of risk
+      Non-compliance fines the high of € 35 million or 7% of global annual revenue
+      looks at what your system does, what kind of data does it use, whats the functionality of the system, whats the vertical that you play in, finance, legal, healthcare, gaming, whatever it happens to be.
+        the act takes a risk-based approach and has different requirements for different levels of risk
+          the more sensitive your application is, the higher of a risk it is going to be with regards to its use of AI and the more requirements there will be.
+            if there isnt a lot of potential negative impact, it wont make sense to impose a lot of constraints and a lot of unnecessary rules.
+              fines can be as mutch as 35 million euros, or up to 7% of global annual revenue.
+
+  AI State Legislation and Federal Orders
+    The Colorado Anti-Discrimination in AI Act
+      First state to pass dedicated AI law
+      "Hight Risk AI Systems"
+        Education, employment, financial or lending, health care, housing, insurance, legal services
+          Law defines a number of high-risk systems that apply to fields. sytstems can have biases
+            these systems could have baises
+              if you havnt tested your biases that can com out of the dataset that you trained against, you could run into trouble.
+      Effective Date: June 2026
+    CIA AI Training Data Transparency Act (AB 2013)
+      focuses on transparencey in training data and data sources used to train data ai systems
+      Effective January 1, 2026, for generative systems released since 2022
+      Mandates public website summaries detailing 12 specific categories of training data
+      Requires transparency on data sources, total volume, and intellectual property status.
+    CA Fronter AI ACT (SB 53) & AI Transparency Act (SB 942)
+      SB 53 requires safety frameworks and incident reporting for high-compute models
+        ensures that safty frameworks are used and incidents are reported for high-compute models, it requires that a safety framework be in place. if an when incidents happen they be reported.
+      SB 942 mandates watermarking and detection tools for synthetic content by August 2026
+        AI generated content be watermarked, declaring that the content is developed by AI. also there should be detection tools should be provided so one can check if it was generated by ai or not.
+        Establishes whiltleblower protections and mandatory reporting for corporate officers and directors
+    Executive Order 14365
+      put in place to make sure that there would be minimally bundensom national framework.
+      Signed December 2025 to centralize policy under a minimally burdensom national frameworks
+      Directs a DOJ Task Force to challenge "onerous" state-level AI regulations
+      Leverages federal funding to discourage states from impeding American AI dominance
+
+  Summary
+    What Can We Learn from the German Autobahn?
+    regulations at the state level put rules in place
+    federal level order there's been an executive order to try to prevent onerous statse laws from being put in place.
+    debate thats taken place: how much should be put in place with regards to rules and regulations.
+    how should we manage the balance of reping the benefits of ai while also mitigating the risks?
+      we want to move fast but if we dont pay attent ion to the risks, safty security or anything related, we might need to hit the breaks.
+        is there a small set of rules that can control speed in most use cases and most of the time actually allow us to move faster than we would otherwise 
+          as compared to a situation where we try to move fast and then run into roadblocks and challenges and then have to slam the breaks.
+          
