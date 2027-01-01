@@ -1,0 +1,188 @@
+Multimodal GenAI Risks
+  Navigating the New Attack Surface
+
+  Deepfakes
+    Multimodal GenAI
+      Multimodal GenAI
+        GenAI makes real and fake harder to distinguish across multiple modalities
+      notes:
+        users would have trouble between real and phishing attack emails, allready hard to tell the difference. attackers are able to generate pictures/emails look perfict making it even harder to tell.
+          users would acton fake email. text based related threats
+        models are able to generate sound, provided a sample of the voice.
+          Ex.: elderly answering to a grand childs voice on phone giving security information away.
+        growth in video based deep fakes: 2019 
+          ex:  Jennerfer Lowrence video: taken video, superimposed a facial image of a comedian to create a video of them accepting the awward instead of her
+    Deep Fakes and Synthetic Media
+      Generated Content - Deep fakes create realistic images and videos that can be used to spread misinformation or harm reputations.
+      Synthetic Media - GenAI models generate hyper-realistic synthetic media, often indistinguishable from real content, raising ethical concerns.
+      Distinguishing Reality - The ability to create synthetic media that convincingly mimics real people poses challenges for authenticity and verification.
+      notes:
+        one challenge we have to watch out for is beingable to distinguish reality from what's fake.
+        Generative AI models are all synthetic. can be used in many different negative ways. we need to mitigate this threat when we use Generative AI systems.
+          keep in mind when you release a generative AI system, it may get used not just by legitimate users, but illegitimate users, as well.
+            if responsible companies deploy such generative AI systems and try to prevent abuse of such systems by attackers, there are a number of AI Technologies for free that cyber criminals and Nation-State adversaries can use.
+              be mindfull that we may not follow the same rules that legitimate organizations decide to follow
+
+  AI Hallucinations
+    AI Hallucination
+      AI Hallucination - AI generating convincing but false information that can be weaponized for disinformation or bad business decisions.
+        Ex.:  1:  what new discoveries from the James Space Webb Telescope can i tell my 9 year old about?
+              2:  Your 9-year old might like these recent discoveries made by The James Webb Space Telescope (JWST):
+                    in 2023, the jwst discovered a number of galaxies nicknames "green peas" tey were given the name because they are small and round, like peas.
+                    JWST took the very first pictures of a planet outside of our own solar system. these distant worlds are called "exoplanets". exo means "from outside".
+                  these discoveries can spark a child's imagination about the infinite wonders of the universe.
+              TRUTH: the first images of an exoplanet were taken in 2004 according to NASA, and the James Webb Space Telescope was not launched until 2021.
+      Notes:
+        hallucinations are a concern not just because generating false information, but that false information can be weaponized used for both what are called mininformation and information attacks
+          could be from adversaries that want to spread false information directly or to propagate false information, on socal media
+        when ai systems are used to generate that content its important to be able to tell the difference between whether or not the information is correct or not
+        Ex.: march 2023 gooogle was using Google Bard as an example, asked a question to a system at a public presentation: 
+          what new discoveries from the James Space Webb Telescope can one tell their nin-year-old about?
+            provided correct and incorrect information
+      A lot more "hallucinations" to choose from!:
+        /=================================================================================================================================================================================================================\
+        |Year |     AI models     |            Hallucination Name           |                          Description                                                                                                        |
+        |=================================================================================================================================================================================================================|
+        |2022 | Meta's Galactica  | Meta's Galact Scientific Hallucinations | Produced fabricated scientific papers and research                                                                                          |
+        |=====|===================|=========================================|=============================================================================================================================================|
+        |     | Google Bard       | Google Bard's James Webb Error          | Claimed James Webb Telescope took first exoplanet photo                                                                                     |
+        |     | ChatGPT           | ChatGPT's Invented Legal Citations      | Generated fake legal cases and citations in court                                                                                           |
+        |2023 | Various AI Models | Fake Historical Figures                 | Invented Detailed biographies of fictional historical figures                                                                               |
+        |     | Bing ChatGPT      | Bing Chat's Emotional Hallucinations    | AI expressed fabricated emotions in conversation                                                                                            |
+        |     | Various AI Models | AI Creating Fake News Stories           | Generated news stories with fake sources and events                                                                                         |
+        |     | Various AI Models | Non-Existent Medical Conditions         | Recommended treatments for fictional diseases and conditions                                                                                |
+        |=====|===================|=========================================|=============================================================================================================================================|
+        |     | Google Gemini     | Pizza Glue Incident                     | Recommended using glue on pizza to help the cheese stick, and obvious and dangerous fabrication.                                            |
+        |     | GPT-4             | Legal Summaries Error                   | Generated incorrect legal document summaries, raising concerns over AI use in professional settings like law                                |
+        |2024 | Llama-3           | Medical Records Hallucination           | Provided fabricated medical records and diagnoses, increasing risks in healthcare AI applications.                                          |
+        |     | WaXAI             | Anomaly Detection in Industrial Systems | Produced inaccurate anomaly detection reports in critical infrastructure, through the integration of explainable AI helped mitigate these.  |
+        \=================================================================================================================================================================================================================/
+      Why do LLMs "Halucinate?"
+        trained on both correct and incorrect data.
+        No real-world understanding - just patterns from the world's text on the web
+        Confidence level not provided in input
+          implications for use in mission-critical fields: healthcare, financial applications, cybersecurity, automated driving, ...
+        LLMs can, do, and will make mistakes!
+          we need to engineer to further reduce the probability that they will make mistakes.
+        ChatGPT cna make mistakes. Check important info.
+        Notes:
+          all these models are traind entirly on the data on the web, how mutch of that data is correct? less than 100%
+          these models are trained on correct and incorrect data.
+          text based LLM systems are trained on the worlds text, predicting the next word, scentence, the next paragraph. they dont have real world understanding.
+            all based on probablistic and statistaical models, when prediction is made, they dont make the prediction with 100% probability.
+            internally the model may beleive that the next word should be, in "cat in the hat", "hat" is the right word with 95% probability. not 100% probability
+              sometimes it might pick the 2nd highest probability, because the confidence level of the words, scentences, output in the text is not provided in the output 
+                typically users get tricked, fall for, or beleive that might be true, whether or not its really true
+                it is important to make sure that you vet the results.
+                Retrieval Augmented Generation (RAG)
+                  making sure when you ask an AI model a question, you dont trust the LLM, supply as input set of sourced documents that are known to be accurate and correct.
+                    taking advantage of LLM generating language, its not good at generating correct facts or checking facts.
+                      can provide a set of source documents as part of input and use the large language model to synthesize output based on just the documents that you provide
+                        as opposed to all the documents on the entire web, which may or may not be correct.
+
+  Adversarial Attack and HITL
+    Ex.: Automated Driving
+      *image of stop sighn* > *neral network image* > "STOP"
+      *pixilated image of stop sign* > *neral network image* > "?"
+      *pixilated image of stop sign* > *neral network image* > "speed limit 40"
+      *pixilated image of stop sign* > *neral network image* > "not speed limit 40. should be stop!"
+    Human-in-the-loop (HITL)
+      Human-in-the-loop (HITL)
+        The Defense: HITL is a non-negotiable design pattern for sigh-stakes AI-driven workflows
+      HITL in claude Usage Policy
+        "Human-in-the-loop"
+          "when using our products or services to provide advice, recommendations, or in subjective desision-making directly affecting individuals or consumers, a qualified professional in that field must review the content or decision prior to dissemination or finalization.
+          you or your organization are responsible for the accuracy and appropriateness of that information.":
+            High-Stakes AI-driven workflows: Legal Healthcare Finance Journalism
+    Notes:
+      EX.: a car has a neral network to interpret data from cameras outside the car and understanding what is in its surrounding.
+        a car pulls up to a stop sign, the camera has the image of the stop sign that goes into the neural network.
+          Nural Network wants to answer the question, what kind of a sign is this, so that it can determine how the car should react and what it should do next.
+        when we hope the car's neural network sees a stop sign, it will indeed correctly determine that it is a stop sign.
+          Unfortinatly iit is possible through an attack called a adversarial example for a vandalist to put a few pieces of black and white tape on parts of a stop sign strategically placed
+            when that tampered version of the stop sign is run throught the neural network,  it thnks that the sign is a speed limit 40 sign instead of a stop sign.
+              imagin if a car is pulling up to this sign, the cars neural network thinks its a speedlimit 40 sign instead of a stop sign, it might speed up instead of slow down
+              Adversarial Example
+      reduce the probability that an Adversarial Example attack will have an implication and have an impact on your system.
+        instead of providing good examples of a "sign", you could introduce  Adversarial Examples in the training dataset.
+          As input tampered versions of all the input, and tell the AI model what the correct answer is.
+            this is called Adversarial Training
+        Ensemble Methods - you dont just have one AI model "determin what kind of sign it is," you would have multiple models do so.
+          if any confusion or disagreement between the answer from the different models, then you hand it off to the human.
+
+  Agentic AI
+    What is Agentic AI?
+      Agentic AI
+        As compared to using an LLM for "zero-shot" Q&A, agents can take actions, do so in multiple steps ("multi-shot"), and take on specific roles.
+        Multiple agents (each with distinct role) can collaborate to do complex tasks.
+        As such, AI Agents can behave like virtual employees and teammates!
+        Notes: 
+          generative ai systems can be used to use chatbots moving to agentic ai systems can serve as full virtual teammates in your organization.
+          to contrast agentic ai from traditional generative ai:
+            Zero-SHot Q&A - Traditional Generative AI system (used to build a chatbot) may allow users to ask a question and then get an answer. 
+              2 differences in regards to agentic ai systems:
+                1.  AI agents can do more than just answer queries, they can take actons on behalf of user. the most significant distinction between Agentic AI and Generative AI systems.
+                      Multiple Shot - in addition to taking action, AI agents can take these actions in multiple steps
+                      AI agent can generate an answer that it uses internally to figure out what next action it takes, then can decide to continue refining that answer.
+                2.  Agentic AI systems, you can have a setup where you have more than one AI agent that work together to accomplish some more complex task.
+                    Each of the different AI agents in the system can take on specific roles.
+                      Ex.:  Ai being used in software engineering:
+                              one AI agent that you prompt to tell it to build a system. that ai agent can server as the developer for the system. the system may have a lot of bugs
+                                can take an AI agent that serves as a developer role and have it work together with another AI agent that serves as the tester and quality assurance companion for the developer.
+
+      AI Stack:
+        Semiconductors < Cloud Infrastructure < Foundational Models < Agentic Orchestration Layer < Applications
+        Agentic design Patterns
+          Reflection - The a AI System, when a LLM generates an answer, doesnt have to use that answer as the final result.
+          Tool Use (including web browser use and dynamic code generation)
+          Reasoning / Planning (multi-shot)
+          Multi-Agent Collaboration
+        Notes:
+          typical AI stack you can think of as having the following components
+            AI systems that use Neural Networks use chips that are not traditional CPUs but are GPUs
+              GPUs are named after a graphical proccing unit, but the same kinds of technology that allows one to do parallel processing for graphics computations are very effective in running neural networks.
+                "Semiconductors are typically the leftmost part of the stack in this slide." (refrencing the diagram a few lines up)
+              once you have the hardware that can run the kinds of parallel operations that you need to run a neural network, you can rely on cloud infrastructure, whick houses Many GPUs to run AI systems.
+              those companies that develop fundational models (openAI, Google, Anthropic), those foundational models run on the cloud infrastructure, which runs on top of semiconductors.
+                how does agentic AI change the stack?
+                  you would build the applications ontop of the foundational models, have the application provide the model's prompts, they get responses, and applacations can use those responses to accomplish the goals of the application.
+                  regarding Agentic AI, typically there is another layer built into the stack called agentic orchestration layer.
+                    in order to have AI agents take on different roles and collaborate with each other just as human teammates can:
+                      one typically needs to have a layer of infrastructure that provides orchestration, or provides coordination so the AI agents can talk to each other in productive ways.
+                      Different Design patterns : Reflection, Tool Use, Reasonin / Planning, and Multi-Agent Collaboration
+                        Reflection -  The a AI System, when a LLM generates an answer, doesnt have to use that answer as the final result.
+                                      it can pressure-test that answer itself and use that to come up with better answers. 
+                                      they can also use tools, other programs, web browsers, compilers in the area of security, scanning tools to look for vulnertabilities.
+          Multi-Agent Collaboration:
+            Agents can do reasoning and planning. 2 ai agents working together, one to book hotel and one to book the flight, they can both check with each other, make sure there's avbailability for both, before they actually do the buy.
+              focusing on availability on both of them, so that the end consumer either gets bo0th the flight and hotel room at the same time or none, because the 2 components are not valuable unless together.
+
+  Agentic AI: model Context Protocol (MCP) [Anthropic]
+    Before MCP: LLM <=to&from=> Unique APIs
+    After MCP:  LLM <=to&from=> Model Context Protocol (MCP) <=to&from=> Unique APIs
+    Google Agent-to-Agent (A2A) Protocol
+      Google Agent
+      Other Agent
+      Secure Collaboration
+      Task and State Management
+      UX Negotiation
+      Capability Discovery
+    /==Agent=============================\                     /==Agent=============================\
+    | [Agents]                           | <=[A2A Protocol]=>  | [Agents]                           |
+    | [Any LLM]                          |                     | [LLM]                              |
+    | [Any Agent Framework]              |   Organizational    | [Agent Framework]                  |
+    | [MCP]                              |  or Technological   | [MCP]                              |
+    | [[APIs & Enterprise Applications]] |     Boundaries      | [[APIs & Enterprise Applications]] |
+    \====================================/                     \====================================/
+    Notes:
+      if using LLM that is used at the heart of na agentthat can do actions and tasks for people, you want that system to be able to interact with multiple tools, multiple databases, multiple repositories.
+        before the Model Context Protocol was invented, the LLM had to be interconnected with each of these data sources, with each of these tools.
+          if a software developer at some point wanted to use a different LLM you wouldnt want to rebuild the agent simply to change the LLM or redo the agent to change any of the data sources or tools that the agent is going to use.
+      Model Context Protocol
+        introduces a comomn interface to interact with tools, data repositories, and other systems that AI agents need to interact with
+        a single agent to talk to different databases, to use different tools. also ai agents interacting with each other you wouldnt use MCP
+      Google's Agent2Agent Protocol
+        in reagrds to making it easyer to interact with each other. 
+        AI agents interacting with each other. it handles a lot of the collaboration. make sure one ai agent is talking to another ai agent. it knows that its dealing with the right AI agent and not an imposter AI agent.
+          Secure colaborations is part of the google Agent2Agent protocol. managing the tasks, session management, the state, being able to ask other agent: "what can you do for me? what cant you do for me?"
+      A2A can also use MCP, but MCP used  to interact with tools and repositories.
