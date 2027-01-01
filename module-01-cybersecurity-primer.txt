@@ -1,0 +1,86 @@
+Cybersecurity Primer
+
+  Mega-Breach Patterns Overview - The Supply Chain and MFA Era
+    Brief History of Cybersecurity
+      cybersecurity research started in the 1970s, mega data breaches started after the commercilizeation of the internet in the 1990s. 10k breaches in 15 years.
+        2003 - first Data Breach Notification Act when into effect in CA
+        2004 - CardSystems experiences a breach of 40 million credit card numbers
+        2013 - mega-breaches started with Target, JPMChase, OPM, Yahoo! and others
+
+  Root Causes of Breaches
+    Root Causes of Breaches (Representative)
+      Managerial
+        Prioritization of Cyber Security
+        Investment in Cybersecurity
+        Execution of Cybersecurity Initiatives
+      Technical
+        Account Takeover
+        Malware (Malicious Software)
+        Software and Supply Chain Vulnerabilities.
+  
+  Early Mega-Breaches
+    Early Mega-Breaches
+      Mega-breaches occurred due to "supply chain" compromises and lack of multi-factor authentication.
+        Supply Chain Compromise - Organizaition itself was not directly compromised, but compromised through a supplier.
+        Multi-Factor Authentication - requires checking identity not just based on something a user knows, but also with something the user has or is.
+    Representative Mega-Breaches
+      Target
+        40+ Million Credit Card Data
+        CEO and CISO fired
+        Board Sued
+        $250m in breach costs
+        Reputational damage
+      JPM Chase (2014)
+        80+ Million Customer Names and Emails
+        potential for mass, targeted phishing attacks
+      Office of Personnel Management (OPM)
+        21.5M background checks for US government agencies, including SF-86 forms and 5.6M fingerprints
+          "(impact) cannot be overstated, nor will it ever be fully known.
+        MFA would have prevented the incident.
+
+  Tech Mega-Breaches
+    Representative Mega Breaches
+      Yahoo! - 2016
+        Access to ALL (>3 Billion) Yahoo Email Accounts
+        Largest breach in the histroy of the internet; 350 million drop in price Verizon paid
+      Equifax - 2017
+        145 Million Names, SSNs, DOBs, DLs
+        Largest Financial identity breach in history; $575M settlement
+      Capital One - 2019
+        100 Million US SSNs
+        1 Million Canadian SINs
+        $250K fine, 5 years in jail for hacker; Estimated breach costs of $100M - $150M
+
+  Nation-State Breaches
+    SolarWinds Data Breach (2020)
+      Russian-nation-state adversary planted a backdoor in SolarWinds software used by US Government Agencies (and 18,000 others)
+      Impact
+        Congressional Hearings
+        President Issues Executive order requiring federal agencies to have SBOM (software bill of materials) for all procured software
+      Key Takeaways
+        Third-Party Compromise / Supply Chain Attacks can use a smaller single party to compromise a very large number of customers (as opposed to just one in case of Target)
+    Colonial Oil Pipeline Data Breach (2021)
+      Attacker stole VPN password from Dark Web and planted ransomware
+        Impact
+          Oil pipeline shut down for a week; ransomware deemed to be a national security threat.
+        Root Causes
+          No 2FA
+        Preventative Countermeasures
+          Monitoring dark web for credential theft
+          Strong 2FA
+
+  Ransomware
+    Modern Ransomware: A National Security Threat
+      Modern ransomware has the following characteristics:
+        Double extortion is now common
+          the ransomware encrypts the data and also "ex-filtrates" (steals) it so attacker can blackmail victim on an ongoing basis
+        Targets and encrypts online backups
+          Offline backups are required for resilience against ransomware.
+        attackers get in via multiple channels
+          in addition to traditional means used to spread viruses and worms, attackers can get in via weak or non-existent nulti-factor authentication, phishing, etc...
+
+  Key Points on Breach Patterns
+    The biggest breaches have occured due to a fairly stable set of managerial and technical root causes. Much of it amounts to "Cybersecurity Hygiene."
+    Managerial Root Causes: failure to prioritize, invest in, and execute on cybersecurity initatives
+    Technical Root Causes: Account takeover, malware, supply chain and software vulnerabilities, encrypted data, inadvertent employee mistakes, and insider attacks.
+
