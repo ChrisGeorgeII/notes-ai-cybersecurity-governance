@@ -1,0 +1,206 @@
+Module 2 - AI Primer: The Foundations of modern Risk
+  Brief History of AI
+    A Brief History of AI
+      1940 - 1950s
+        "Artificial Intelligence" born (Turing Test proposed, term coined by McCarthy/Stanford Prof at Dartmouth conference)
+      1960s
+        Machine Learning and Neural Networks, Eliza (Weizenbaum/MIT), SHRUDLU (Winograd/Stanford)
+      1970s - 1980s
+        "AI Winter" (Expert Systems, mostly rule-based as opposed to "learned"); AI approaches first started to be researched for computer secureity
+      1990 - 2000s
+        Machine Learning Renaissance, IBM Deep Blue beats Kasparov, Google ML for AD Targeting and CTR prediction, 2010: Deep Learning Neural Network Renaissance.
+      2016
+        AlphaGO (DeepMind acquired by Google two years earlier)
+      2018 - 2019
+        Transfer Learning and GPT (train base model and then fine tune)
+      2020
+        AlphaFold (DeepMind 3D prediction of pretein structures)
+      2022
+        ChatGPT 3.5; GenAI Revolution Begins!
+
+  What is AI and ML
+    Scientests and biologists worked together to see how the our brains work
+      Brains consist of nerons, biological structures that take input signals from other nerons and creates one or more output signals
+      computer scientests ask "can we create a artifical vewrsion of that, that runs inside a digital computer?"
+        *in diagram, dots represent nurons
+          each neron is connected to each and every neron in the next layer
+            Neron takes a set of input signals (x1, x2, up to x of n) and performs a mathematical function to produce a output signal.
+        depending on what type of neral network you want to build and what apps you have in mind you may want different mathamatical functions each neron runs.
+    What is AI/ML?
+      Step Function:
+        f(x) = { 1 if x >= 0
+               { 0 if x <  0
+      Sigmoid Function:
+        f(x) =    1
+                  /
+               1+e^-x
+      Hyperbolic Tangent (tanh):
+                         e(^x)-e(^-x)
+        f(x) = tanh(x) = ------------
+                         e(^x)+e(^-x
+      Rectified Liner Unit (ReLU):
+        f(x) = max(0,x)
+
+  There are many different types of AI
+    Many Artificial intelligence systems are based on a technology called machine learning
+      Machine learning - the computer learns from examples of data, instead of needing to be programmed step by step on how to do something.
+        Ex.: a set of pictures of cats and dogs, instead of looking at pixels, or figure if its a "dog ear". 
+          instead you just feed a whole bunch of pictures of "dogs" (different forms of Machine learning):
+            1. Supervised Learning Systems
+              provide human-labeled inputs
+              in addition to providing the pictures of "dogs" you than have a human label all those to be "dogs."
+                system learns from the examples that the human has provided.
+            2. Unsupervised Learning Systems
+              the data is provided as input without any human-labeled pairs.
+                can provide images of "cats" and "dogs" and Machine-learning algorithm can segregate and cluster the pictures of the "cats vs the pictures of the "dogs."
+                  then you need a human to varify what the cluster of images are.
+        Recent years theres lot of intrest in Large Language Models (LLMs) and Transformers
+          use an intresting combination of some of these types of technologites (refrencing vin diagram (makeshift list below))
+    Artifical Intelligence
+      Machine learning
+      Supervised Learning
+        Liner/logistic regression
+        support vector machines
+        random forests
+        k-nearest neighnors
+        Boosting ensembles
+      Unsupervised learning
+        Principal component analysis
+        Independent component analysis
+        d-means clustering
+      Natural Language Processing
+      Computer Vision
+      Robotics
+      Reinforcement learning
+      Deep Learning
+      Transformers
+      Large language models
+      Convidutional neural networks
+      Artificial neural networks
+      Generative adversarial neworks
+    Lots of excitement in Transformers and LLMs in the past few years!
+
+  How do neural networks work?
+    all neural networks are modeled after how the human brain works, but ofcourse, may not be exactly how the human brain works.
+    Neral Networks take input
+      Input Signals are Ones and Zeros, all numbers. input can be words, images,
+        Images: (each pixel in an image can be represented by a set of numbers)
+          can take all different values of each pixel color and provide them as input to a network. 
+            same with words with each word in the dictionary has a number value
+          sence of flaver:
+            when input is provided the neron runs its mathematical function, determins what should be output numbers (thes ignals that get propagated to the nexzt layer of network) and see what the output is?
+              how to train a neral network to tell the difference between cats and dogs
+                take the pixels of an image that represent a cat, provide as input to network, it will run all those signals through the network
+                  first time this neralnetwork runs might provide a list of random numbers called weights
+                    the neral network might get the answer wrong initially,
+                how do we fix this problem and how do we get better:
+                  Backpropagation:
+                    "we got teh answer wrong, but we want the answer to be cat" what weights in this last layer of the netwerk need to be to provide "cat" as an answer
+                      we fix those weights/numbers, then apply the same algorithm through all other layers of the network to the left, correct effectively all the numbers.
+                        when we re run the input to try again the neural network get the answer right determining that the image is a cat.
+                  using this training method up to millions of times on different kinds of inputs
+                    once training method is done, you can feed it another "cat" picture as input and the neural network gets the answer cat correctly on the first shot.
+                      once training is done and can be given a new image of a cat, the neral network's able to determin that its indeed a cat on the first shot of inference
+            One weight per link to be technically accurate.
+            Numbers above are not from a real neural network and is only meant to be illustrative.
+            Real neural networks are much more complicated.
+
+  Pyramid of AI
+    The Pyramid of AI
+                  ^
+                /...\
+             /Agentic AI\
+           / Generative AI\       
+     /Traditional Machine Learning\
+     ------------------------------
+    a way to group or catagorized the different type of AI and Machine Learning,
+      a set of traditional machine learning systems, these use to supervised or unsupervised learning, up until the late 2010s early 2020s.
+        with the advent of the transformer architecture and Large Language Models was the beginning of Generative AI
+      Generative AI builds on traditional machine learining by using the prediction and the classification that can be done to predict what additional content could come out of the system.
+        Ex.:  you want to build a system that generates English text.
+                Start by providing a part of a sentence, something like "Cat in the", 
+                  what should be the next word in the "output" of Generative AI system?
+                    you can use machine learning and the neral network to predict what should be the next word
+                      with hopes that the output would be "hat"
+        effectively how Generative ASI systems are build using predicition as a primitive/sub-component, in the system, use it to generate text.
+          there are different types of algorithms used to generate images, and further videos from there.
+        once the system can generate text, are there thought patterns in that text?
+          can we use that as the hart of building the system, having the system to do things on your behalf. this is Agentic AI
+        Traditional Machine Learning 
+          they were used as classifiers/prediction engines
+            given some set of input figure out what that input is? allowing systems to detect fraud, make optimizations in systems, and make algorithmic recommendations
+            2020s - advancements were made where ai could not just be used as a predicter and classifier, but also as a generator to create new content (Generative AI)
+        Generative AI
+          if generating sentences in English, you feed in a part of a sentence, use it to predict the next word (then next word, then next word, ...). 
+            effectively the bridge between the prediction of traditional machine learning systems and the generative part of Generative AI using prediction to figure out the next word.
+            other models allow you to generate images, and that allows you to generate video
+        Agentic AI
+          2024-2025
+            given we have systems that can generate language, can they generate thought, can they reason the same way that we do?
+            LLM and Generative AI and put them in the core of a system that can take actions on behalf of users
+    Traditional Machine Learning
+      AI as Prediction Engines / Classifiers
+        Core Function:
+          Ingests massive amounts of structured, historical data ot identify trends, run predictive analytics, and score probabilities
+        Business Applications:
+          Fraud detection algorithms, supply chain logistics optimization, and algorithmic recommendations
+    Generative AI
+      AI as a Generator
+        Core Function
+          Leverages Large Languages Models (LLMs) to generate new-new text, images, or code based entirely on direct human prompts. highly capable, but waits for instructions
+        Business Applications:
+          Drafting reports, generating marking copy, cummarizing meeting transcripts, and accelerating coding
+    Agentic AI
+      Ai as an Autonomous Teammate
+        Core Function:
+          Moves beyond passive conversation;
+          These systems are granted delegation of authority to execute multi-step workflows, make independent decisions, and interact directly with other software tools without human hand-holding.
+        Business Applications:
+          Autonomous agents that independently research target leads, draft outreach emails, send the messages, and update the CRM based on replies.
+
+  AI Capabilities and Risks
+    Traditional ML - dusnt interact with user, tane an action on behalf of the user
+    Generative AI - Output of system includes not just text, audio, and video, but could also be computer code. systems are used with a significant amount of Q&A interaction with user.
+      when working with some chatbots, risk some of the answers might be incorrect.
+        level of autonomy increases and so does the risk.
+    Agentic AI systems - Outputs full-fledged actions the system can take on behalf of the user. level of autonomy is higher, doing things on one's behalf.
+      actions can take place, some of these actions cannot be repealed, taken back, making it important that actions be the correct actions to take place.
+    The AI Capability Matrix
+     |  Type of AI   |      Analogy        |    Primary Output     |  Level of Autonomy   |
+     |===============|=====================|=======================|======================|
+     |Traditional ML |  Predictor          |  Predictions & Scores |  Low (Tool)          |
+     |Generative AI  |  Generator          |  Text,Code, Media     |  Medium (Chatbot)    |
+     |Agentic AI     |  Autonomus Teammate |  Actions & Workflows  |  High (Collaborator) |
+     |===============|=====================|=======================|======================|
+
+  Common Threats to Different Types of AI
+    looking at traditional machine learning before 2022 there was a whole bunch of Traditional representative threats that one needed to worry about.
+      Ex.:  building a system that tells the difference between cats and dogs
+              Training data that you provide to that system will guide how accurately it can tell the difference between cats and dogs
+                if an attacker can inject there own training examples will have a bunch of incorrect labels
+                  called Training Data Poisoning - if attacker can break in, change training data or adds incorrect examples, the system will provide incorrect results
+      Attackers can try to steal the contents of the model
+      if you feed them too many examples, you could end up with overfitting where the system might think if you provide bunch of unknown examples it could only predict when the provided samples are similar to the provided input
+        want more generality even when other types of pictures where it isnt as clear cut are provided to the system, the system will make a good determination.
+    with advancements in generative AI and Agentic AI there have been nothing but more types of threats that can impact the system
+    halucinations - if you ask generative AI system a question and get a responce, the AI system may not know the correct answer
+                      as a result the AI system makes up some answer, and outputs that answer with a level of confidence
+    Prompt Injection - ask a system questions, if an attacker can provide data that goes in before or after the prompts that you provide without you realizing it, the system might get some things wrong.
+    jailbreak
+      Cell phone
+        is an attack in which if you want your cell phone to talk to a different wireless carrier, 
+          if you dont want it to follow the typical rules set for your phone, a jailbroken phone can use another carrier or change other aspects.
+      Generative AI
+        the system has rules about what questions they are allowed to answer vs. not allowed to answer
+          if you ask a generative ai system "how to build a bomb," ideally you dont want the system to respond.
+            if you ask the system the question in a certan way, you can get the generative ai to respond
+      Agentic AI
+        more advanced forms that "prompt injections," "Jailbreaks," also issues around just traceability can occure when an agent is doing things on your behalf.
+          it might be important to have a trace of what it did for you when, because if it dusnt and the actions were not as expected, its hard to tell what went wrong.
+      
+    |   Type of AI   |                                  Representative Threats
+    |================|============================================================================================|
+    |Traditional ML  |   Training Data Poisoning, Model Theft, Adversarial Examples (Model Evasion), Overfitting  |
+    |Generative AI   |   Hallucinations, Prompt Injection (direct), Jailbreaks, Untraceability                    |
+    |Agentic AI      |   Prompt Injection (indirect), Jailbreaks, Untraceability                                  |
+    |================|============================================================================================|
