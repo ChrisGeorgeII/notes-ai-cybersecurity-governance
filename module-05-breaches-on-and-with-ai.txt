@@ -1,0 +1,140 @@
+Breaches on and with AI
+  Lessons from the Front Lines of AI
+    Model Extraction and Distilation
+      Ai is a duel use technology: there have been breaches on AI systems, and breaches AI systems being used to do the attack
+        breaches whre AI systems have been attacked
+      Model Extraction
+        neral network has a bunch of weights connecting nerons to each other, how the model does is a direct result of what the weights and AI model are.
+          Ai systems that consist of billions of parameters take tens of sometimes millions of dollers to train
+            if you can steal all the weights, you can create a model, without having done the research and development that went into the model.
+              effectively you have stolen something that is worth 10s or millions of dollers
+        Model Extraction attacks are ones in which the attacker can do the functional equivalent of stealing the model simply by querying the model enough times.
+          attacks wher the attacker poses queries to the AI system, through posing enough qeueries there able to steal the fcunctional equivalent of all the weights and steal the intelluctual property in training that system.
+            Carlini -(2020) developed a model extraction attack which required an exponential number of queries (relative to the number of neurons in the network).
+            Shamir  -(2024 improved the model extraction attack to only require a polynomial number of queries.
+      Model Distillation
+        Distillation has been used as a technique to have a "student" model (DeepSeek) learn from the outputs of a "teacher model.
+          can train a much smaller student model just based on the output of the teacher model, to come up with a student model that performs almost as well as the teacher model
+            is smaller and a lot more efficient
+          2025 model out of china called DeepSeek trained using the outputs of other output model, when you jeail break deepseek it told you it used OpenAI as a teacher model.
+        Model Extraction attacks and model distillation attacks are bothe attacks where attacker generates a almost functionally equivilent model but a much less cost
+      once deepseek was releaced how will the US AI frontier model companies maintain their edge if they get distilled and reused?
+        both attacks are possible and effectivally be used to steal Intellectual property related to the AI model.
+
+  Model Leakage
+    Model Leakage
+      As the set of weights in a trained model (even an x billion parameter model) can simply be copied, models have been leaked and stolen via USB or uploaded to HuggingFace.
+      the weights in a model, being the key intilectual property after training,
+        Mistral AI - French Company that has built frontier AI models, they had shared their model with customers on a USB stick. a customer toook the entire model and uploaded to Hugging Face
+          if your concerned about containing the intelluctual property and investment and resources that went into training a model, you need to worry about model extraction, model distilation, and model leakage.
+    ChatGPT's First Major Data Breach (March 2023)
+      Chat GPT's First major data breach
+        on march 20, during an outage personal data of 1.2% of ChatGPT Plus subscribers was exposed, including payment-related information...
+        2 breaches
+          1. open ai had to shut down chatgpt for 5-7 hours
+            users were seeing other users prompts, conversation titles, and firstresponses.
+              wasnt a sophisticated AI vulnerability, but ChatGPT as a distributed system, was using a in-memory database on the backend to optimize and provide faster results to users.
+                what that in-memory redis database was doing, would get a connection from a user, if previusly gotten some data it would have that cached and ready right away for that user.
+                  when a 2nd user came in and asked a query it would reset that connection with the backend database. unfortinatly ther was a trditional bug that was due to race condition
+                    Race condition when your doing multiple things in a system at the same time, and database connection was not properly reset.
+                      some users would see other users would see other users' prompts, conversations titles, and responses.
+                        systems can be insicure due to traditional vulnerabilitys, but Ai systems are just software systems.
+                          suseptable to all the traditional software vulnerabilities that exist, and one needs to secure aginst those first and formost before worrying about new vulnerabilities coming with deploying AI systems.
+          2. internal messaging systems that OpenAI was using got compromised by external attacker.
+            external attacker was not a forinnation state 
+              if amature or cyber computer is able to get into their internal messaging systems at OpenAI and see messages around how ChatGPT was designed and built 
+                could be a national security threat if a foreign nation state adversary could do the same thing or worse.
+
+  Attacks on AI Agents
+    Sales Force ForcedLeak (2025)
+      Unauthenticated researcher exfiltrated CRM data
+        Impact
+          All Agentforce orgs with Web-to-Lead potentially exposed
+          CRM records, contacts, pipeline data at risk
+        Root Causes
+          Software Vulnerability: LLM trust boundary flaw; no separation between trusted instructions and untrusted data
+          Expired domain (my-salesforce-cms.com) comandeered
+        Preventative Countermeasures
+          Input sanitization for external untrusted forms; least-privilege for agent
+      Notes: forcedleak was discovered by Noma Security Labs, researcher was able to take advantage of prompt injection vulnerability in web-to-lead forms.
+        in a customer relationship management system, one can submit information about new customer leads into web forms, that information can get processed by systems, ai agents and whatnot.
+          you can enter a combination of data and instructions, when that info gets used in prompts that are used by an AI agent, if data is not separated from instructions, can result in a prompt injection attack
+            someone can tell the AI behind the scenes to do what they want the ai to do instead of what the programmer whanted.
+              its possible to exfiltrate (steal customer relationship management records) information about customers.
+                prompt injections could be done because there was no seperation between data and instructions in prompts.
+                SalesForce did have a mitigation in place where some restrictions in the website security policy, preventing data from going out (to random domain on the internet).
+                  one domain on this list (mysalesforcecms.com), sales force owned it at one point but did not continue to register.
+                    domain expired and researcher was able to register that domain for 5$. once registered they wer able to leverage the prompt injection vulnerability to send out customer data to that domain, which the researcher owned.
+                      a real attacker could have done the same and gotten access to the data.
+                        important to make sure that when you have data going into a form it only be trusted as data and not be interpreted as instructions.
+                          sanitation of input or make sure that the input is contained in some way so that AI system on backend cannot use it as instuctions as executing as commands (some random person can enter)
+    SalesForce PipeLeak (2026)
+      Silent exfiltration of CRM data to attacker-0controlled address
+        Impact
+          Majority of enterprise Agentforce deployments (Custom Topics) affected
+          unlimited CRM data exfiltrable with no user-visible indicator
+        Root Causes
+          Software vulnerability (same architectural flaw as ForcedLeak; Agent Flows treat external form input as trusted instructions)
+          HITL default did not apply to Custom Topics
+        Preventative Countermeasures
+          Design mitigation for prompt injections
+          Tool-level kill switches
+          Allowlist for email recipients
+      Notes:
+        sales force put more mitigations in place but it looks like the job had not been fully completed.
+          the attack was able to leverage prompt injection to send out data
+            sales force had mitigations where the data that was going into these forms was constrained to not get processed by all features.
+              there was a custom topic feature, it is the one that had the vulnerability. unfortinatly, most enterprise customers had the custom topics feature enabled.
+                an allow list - specific list for which emails could be sent to, and prevent data from getting exfiltrated to any random emnail address.
+
+  Attacks with AI Systems
+    When the AI Attacked (2024) - The $25 Million Video Call
+      Target: Finance employee at Arup, a British engineering firm
+      Entry Point: Phishing email lured the employee into a fake zoom call
+      The setup: Call included real colleagues plus a deepfaked CFO
+      The trigger: Deepfake CFO verbally approved a $25M wire transfer
+      The Result: Employee authorized 15 transfers to muliple accounts
+  WHEN THE AI ATTACKED (2025) 
+    first AI-orchestrated cyber espionage campaign took place. 
+      in september their AI model (claude) was used as an AI agent by a nation state adversary to do reconnaissance and atack and successfully breach a number of companies.
+      the attackers had built an AI agent that automated 80 to 90% of the attack and successfully breached four of 30 organizations that were targeted
+        the attack was highly automated and only needed to go back to human decision makers at the adversary's organization, four to 6 times, to go from identifying a vulnerability to actually exploiting it.
+          an AI frontier model company was used as part of an adversary's attack
+    anthropic report about the vulnerability raised the alarm that AI can be abused to do attacks at a level of autonomy and a scale that was not previously possible.
+    [LAYER 1: Orchestration / Dedicated actor orgs]
+      User / Human 
+          ▲ | 
+          | | (Prompts / Commands)
+          | ▼ 
+      [Report & analysis] <---> Orchestrator (AI Model)
+                                      |
+                          "Orchestrator directs action"
+                                      |
+                                      ▼
+    ----------------------------------------------------------------------
+    [LAYER 2: MCP / Tool Call | AI proxy | Claude Code Orgs]
+      ┌─────────────────────────────────────────────────────────────┐
+      │  [MCP Server]           [MCP Server]          [MCP Server]  │───┐
+      │       │                      │                      │       │   │
+      │   [Tools x3]             [Tools x4]             [Tools x4]  │   │
+      └───────┬──────────────────────┬──────────────────────┬───────┘   │
+              │                      │                      │           │
+              └──────────────────────┼──────────────────────┘           │
+                                     │                                  │
+                                     ▼                                  ▼
+    ----------------------------------------------------------------------
+    [LAYER 3: Targets]                          [External Validation]
+    "Scanning and attacks of the target's        Neutral party callback
+    infrastructure"                            services. Validate exploits.
+      ├── Web App                                      ▲
+      ├── Database                                     │
+      ├── Internal Network                             │
+      ├── Cloud Infra                                  │
+      └── Appliances ──────────────────────────────────┘
+    Vulnerability Discovery via LLMs & AI
+      Claude Mythos has autonomously discovered and exploited thousands of zero-day vulnerabilities across major operating systems and browsers
+      Google Big Sleep Identified a previously unknown 0-day vulnerability in SQLite, as well as known vulnerabilities in other software.
+      Notes:
+        LLM can be used to discover vulnerabilities in software.
+        research in LLM can find up to 4 times the amount of vulnerabilities that human attackers/researchers can find.
+        
